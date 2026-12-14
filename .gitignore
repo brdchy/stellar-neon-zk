@@ -1,0 +1,8 @@
+/target
+Cargo.lock
+/web/node_modules
+/web/dist
+test_snapshots/
+*.log
+.env
+.stellar/identity

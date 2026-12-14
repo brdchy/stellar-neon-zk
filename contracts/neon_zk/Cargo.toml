@@ -1,0 +1,16 @@
+[package]
+name = "neon_zk"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "NeonZK: Zero-Knowledge Confidential Bounty & Selective-Disclosure Payout Protocol on Stellar Soroban (BLS12-381 1-of-N Linkable Chaum-Pedersen CDS OR-Proof + Verifiable ElGamal Audit)"
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }

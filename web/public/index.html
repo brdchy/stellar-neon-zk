@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeonZK // Zero-Knowledge Confidential Payout Protocol on Stellar Soroban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <div class="ambient-glow glow-cyan"></div>
+  <div class="ambient-glow glow-magenta"></div>
+  <div class="scanlines"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <div class="logo-mark">
+            <span class="logo-ring"></span>
+            <span class="logo-core">ZK</span>
+          </div>
+          <div>
+            <h1 class="brand-title">NEON<span class="accent-magenta">//</span>ZK</h1>
+            <p class="brand-sub">Zero-Knowledge Confidential Bounty &amp; Selective-Disclosure Payout Protocol</p>
+          </div>
+        </div>
+
+        <div class="status-pills">
+          <span class="pill pill-cyan" id="networkBadge">
+            <span class="pulse-dot"></span> STELLAR TESTNET · PROTOCOL 30
+          </span>
+          <span class="pill pill-lime">BLS12-381 NATIVE · ZERO TRUSTED SETUP</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="runSimBtn" class="btn-neon-primary">
+          <span class="btn-icon">⚡</span>
+          <span id="runSimBtnText">LAUNCH LIVE TESTNET ZK SIMULATION</span>
+        </button>
+        <button id="refreshBtn" class="btn-neon-secondary">
+          ↻ REFRESH CHAIN STATUS
+        </button>
+        <a id="heroExplorerLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-neon-ghost">
+          ↗ STELLAR.EXPERT CONTRACT
+        </a>
+      </div>
+    </header>
+
+    <!-- TELEMETRY STRIP -->
+    <section class="telemetry-grid">
+      <div class="neon-card card-cyan">
+        <div class="card-label">DEPLOYED SOROBAN CONTRACT</div>
+        <div class="card-value mono" id="contractIdVal">Loading...</div>
+        <div class="card-meta">
+          <a id="contractLink" href="#" target="_blank" rel="noopener noreferrer" class="neon-link">View on stellar.expert ↗</a>
+        </div>
+      </div>
+
+      <div class="neon-card card-magenta">
+        <div class="card-label">WASM HASH &amp; CRYPTO ENGINE</div>
+        <div class="card-value mono" id="wasmHashVal">Loading...</div>
+        <div class="card-meta">Native CAP-0059 <code>g1_msm</code> + RFC 9380 <code>hash_to_g1</code></div>
+      </div>
+
+      <div class="neon-card card-lime">
+        <div class="card-label">LIVE TESTNET LEDGER / POOLS</div>
+        <div class="card-value mono" id="ledgerVal">--</div>
+        <div class="card-meta" id="poolCountMeta">Querying Soroban RPC...</div>
+      </div>
+
+      <div class="neon-card card-amber">
+        <div class="card-label">PRIVACY &amp; COMPLIANCE MODEL</div>
+        <div class="card-value">1-of-N Ring + ElGamal Audit</div>
+        <div class="card-meta">Unlinkable nullifiers · Double-spend proof · View-key audit</div>
+      </div>
+    </section>
+
+    <!-- 7-STEP PIPELINE GRAPH -->
+    <section class="pipeline-section">
+      <div class="section-header">
+        <h2><span class="accent-cyan">//</span> LIVE ON-CHAIN EXECUTION GRAPH</h2>
+        <span class="pipeline-status" id="pipelineStatus">READY FOR TESTNET RUN</span>
+      </div>
+      <div class="pipeline-track" id="pipelineTrack">
+        <div class="step-node" data-step="accounts">
+          <div class="step-num">01</div>
+          <div class="step-name">Ephemeral Accounts &amp; Ring</div>
+          <div class="step-detail" id="step-detail-accounts">Friendbot + 5 BLS12-381 keys</div>
+        </div>
+        <div class="step-arrow">➜</div>
+        <div class="step-node" data-step="create_pool">
+          <div class="step-num">02</div>
+          <div class="step-name">Init Bounty Pool</div>
+          <div class="step-detail" id="step-detail-create_pool">create_pool() + H_pool</div>
+        </div>
+        <div class="step-arrow">➜</div>
+        <div class="step-node" data-step="fund_pool">
+          <div class="step-num">03</div>
+          <div class="step-name">Fund XLM Escrow</div>
+          <div class="step-detail" id="step-detail-fund_pool">50 XLM via XLM SAC</div>
+        </div>
+        <div class="step-arrow">➜</div>
+        <div class="step-node" data-step="zk_prove">
+          <div class="step-num">04</div>
+          <div class="step-name">Synthesize ZK Proof</div>
+          <div class="step-detail" id="step-detail-zk_prove">1-of-5 CDS OR + Audit</div>
+        </div>
+        <div class="step-arrow">➜</div>
+        <div class="step-node" data-step="private_claim">
+          <div class="step-num">05</div>
+          <div class="step-name">Private Claim</div>
+          <div class="step-detail" id="step-detail-private_claim">On-chain verify + 25 XLM</div>
+        </div>
+        <div class="step-arrow">➜</div>
+        <div class="step-node" data-step="double_spend">
+          <div class="step-num">06</div>
+          <div class="step-name">Double-Spend Test</div>
+          <div class="step-detail" id="step-detail-double_spend">Same nullifier → Reject #8</div>
+        </div>
+        <div class="step-arrow">➜</div>
+        <div class="step-node" data-step="selective_disclosure">
+          <div class="step-num">07</div>
+          <div class="step-name">Selective Disclosure</div>
+          <div class="step-detail" id="step-detail-selective_disclosure">Auditor view-key decrypt</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SPLIT WORKSPACE -->
+    <section class="workspace-grid">
+      <!-- LEFT: CRYPTO INSPECTOR + ANONYMITY RING -->
+      <div class="panel panel-inspector">
+        <div class="section-header">
+          <h2><span class="accent-magenta">//</span> ANONYMITY RING &amp; PROOF INSPECTOR</h2>
+          <span class="badge-mini" id="ringBadge">AWAITING RUN</span>
+        </div>
+
+        <div class="ring-visualizer" id="ringVisualizer">
+          <div class="ring-placeholder">
+            Click <strong>LAUNCH LIVE TESTNET ZK SIMULATION</strong> to provision a 5-member BLS12-381 anonymity set on Stellar Testnet and watch a confidential 25 XLM payout verify on-chain.
+          </div>
+        </div>
+
+        <div class="proof-metrics" id="proofMetrics" style="display:none;">
+          <div class="metric-row">
+            <span class="m-key">Nullifier Key Image (I = x_k·H)</span>
+            <span class="m-val mono accent-cyan" id="mNullifier">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="m-key">Proof Size / Synthesis Time</span>
+            <span class="m-val mono" id="mProofStats">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="m-key">Fiat-Shamir Challenge (c)</span>
+            <span class="m-val mono accent-magenta" id="mChallenge">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="m-key">Fresh Recipient Payout Delta</span>
+            <span class="m-val mono accent-lime" id="mPayoutDelta">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="m-key">Double-Spend Guard</span>
+            <span class="m-val mono accent-crimson" id="mDoubleSpend">--</span>
+          </div>
+          <div class="metric-row">
+            <span class="m-key">Selective Disclosure Audit</span>
+            <span class="m-val mono accent-amber" id="mAuditResult">--</span>
+          </div>
+        </div>
+
+        <div class="tx-receipts" id="txReceipts" style="display:none;">
+          <div class="receipts-title">LIVE STELLAR TESTNET TRANSACTIONS</div>
+          <div class="receipts-links" id="txLinksContainer"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE TERMINAL -->
+      <div class="panel panel-terminal">
+        <div class="terminal-bar">
+          <div class="term-dots">
+            <span class="dot dot-r"></span>
+            <span class="dot dot-y"></span>
+            <span class="dot dot-g"></span>
+          </div>
+          <span class="term-title">neon-zk@soroban-testnet:~# live-stream.ndjson</span>
+          <button id="clearLogBtn" class="btn-clear">CLEAR</button>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="log-line log-sys">
+            <span class="log-ts">[INIT]</span> NeonZK Telemetry Console ready. Connected to Soroban Testnet Protocol 30.
+          </div>
+          <div class="log-line log-sys">
+            <span class="log-ts">[INFO]</span> Proof scheme: BLS12-381 1-of-N Linkable Chaum-Pedersen CDS OR-Proof + Verifiable ElGamal Compliance Handle.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRYPTOGRAPHY ARCHITECTURE CARDS -->
+    <section class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-tag accent-cyan">01 · TRANSPARENT ZK MEMBERSHIP</div>
+        <h3>1-of-N CDS OR-Proof on BLS12-381</h3>
+        <p>
+          Proves knowledge of secret <code>x_k</code> for one commitment <code>P_k = x_k·G</code> in the eligible ring without revealing index <code>k</code>. Reconstructed via native Soroban <code>g1_msm</code> with Fiat-Shamir binding to <code>(contract, pool_id, recipient)</code> — preventing front-running with zero trusted setup.
+        </p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-tag accent-magenta">02 · DOUBLE-SPEND PREVENTION</div>
+        <h3>RFC 9380 Unlinkable Nullifiers</h3>
+        <p>
+          Each pool derives an independent generator <code>H_pool = hash_to_g1(contract || pool_id)</code> via Stellar CAP-0059. The claimant publishes deterministic key image <code>I = x_k·H_pool</code>. Re-claiming with fresh nonces yields the exact same <code>I</code> and traps with <code>Error #8</code>, while cross-pool claims stay unlinkable.
+        </p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-tag accent-lime">03 · COMPLIANT PRIVACY</div>
+        <h3>Verifiable ElGamal Selective Disclosure</h3>
+        <p>
+          Pools can optionally attach an auditor key <code>A = a·G</code>. The ZK proof simultaneously proves that ciphertext <code>(C1 = r·G, C2 = P_k + r·A)</code> encrypts the exact claiming commitment. Public observers learn nothing (IND-CPA), while an authorized auditor can decrypt <code>P_k = C2 - a·C1</code>.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>NEON//ZK · Built for Stellar Hacks: Full Orbit · Powered by Soroban Protocol 30 BLS12-381</span>
+      <span class="mono" id="footerStats">Simulations completed: 0</span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

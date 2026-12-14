@@ -1,0 +1,11 @@
+{
+  "contractId": "CB6QY2DX375LMJHDAKK2WWAFCJ2UUWPP33SNA7FS2MWBZWPVN7JUF4PX",
+  "wasmHash": "a2ce914b5770e873ef5c109dcc0fcad6cce1f24ea5e56cd8d54c33d39cf812b5",
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "xlmSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "uploadTxHash": "7d5111ed4d3b199516073a6b74ebffbe58105b8e3f48c4416fcad8fe085cf6b4",
+  "deployTxHash": "0fd3be9f643b6199398fbbd2abc55d7f25cfa9c765ed61f9f22015eb8c4f003f",
+  "deployerAddress": "GBRMYRZZNC5SNHQPEI4363OOVZMVSBZQOYICZATAZVN3DZVEGAGP7LYY",
+  "deployedAt": "2026-12-14T18:28:05Z"
+}
